@@ -5,6 +5,7 @@ int spf[N], phi[N];
 void sieve() {
     prime.set();
     prime[0] = prime[1] = 0;
+    for (int i = 2; i < N; i++) spf[i] = i;
     for (int p = 2; p * p < N; p++) {
         if (prime[p]) {
             for (int i = p * p; i < N; i += p) {
