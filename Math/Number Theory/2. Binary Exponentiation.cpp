@@ -1,29 +1,44 @@
-int Mod(int val, int m, bool eular = false) {
-  if (!eular) {
-    int res = val % m;
-    return res < 0 ? res + m : res;
-  }
-  return val < m ? val : (val % m) + m;
+int bin_pow(int x, int n, int m) {
+    int res = 1 % m;
+    x = (x % m + m) % m;
+    while (n > 0) {
+        if (n & 1) res = (__int128)res * x % m;
+        x = (__int128)x * x % m;
+        n >>= 1;
+    }
+    return res;
 }
-int power(int x, int n, int m, bool eular = false) {
-  int ans = Mod(1, m, eular);
-  x = Mod(x, m, eular);
-  while (n) {
-    if (n & 1) ans = Mod((int)((__int128)ans * x), m, eular);
-    x = Mod((int)((__int128)x * x), m, eular);
-    n >>= 1;
-  }
-  return ans;
+int mod_inv(int a, int m) {
+    a = (a % m + m) % m;
+    return a == 0 ? -1 : bin_pow(a, m - 2, m);
 }
-int Inverse(int n, int MOD) {
-  n = Mod(n, MOD, false);
-  if (n == 0) return -1;   
-  return power(n, MOD - 2, MOD);
+vector<int> a, phi;
+void pre(int m) {
+    phi = {0};
+    while (m > 1) {
+        phi.push_back(m);
+        m = euler_totient(m);
+    }
+    phi.push_back(1);
 }
-vector <int> a, pre;
-int tower(int l, int r, int i) {
-  if(l == r) return Mod(a[l], pre[i], true);
-  if(pre[i] == 1) return 1;
-  return power(a[l], tower(l + 1, r, i + 1), pre[i], true);
-  // pre are phis, in solve print with mod pre[0];
+int Mod(__int128 x, int m) {
+    return x < m ? (int)x : (int)(x % m + m);
+}
+int tower_pow(int x, int n, int m) {
+    int res = Mod(1, m);
+    x = Mod(x, m);
+    while (n > 0) {
+        if (n & 1) res = Mod((__int128)res * x, m);
+        x = Mod((__int128)x * x, m);
+        n >>= 1;
+    }
+    return res;
+}
+int tower(int l, int r, int i = 1) {
+    if (l == r) return Mod(a[l], phi[i]);
+    if (phi[i] == 1) return 1;
+    return tower_pow(a[l], tower(l + 1, r, i + 1), phi[i]);
+}
+int query(int l, int r) {
+    return tower(l, r) % phi[1];
 }
