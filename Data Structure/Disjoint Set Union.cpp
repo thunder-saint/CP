@@ -27,12 +27,12 @@ struct DSU {
         while(x != p[x]) x = p[x], ans += op[x];
         return ans;
     }
-    int relate(int u, int v, int w) {
+    bool relate(int u, int v, int w) { 
         int ru = find(u), rv = find(v), d = get(u) - get(v);
-        if (ru == rv) return d == w;
+        if (ru == rv) return d == w; // chnage
         op[ru] += w - d;
         Union(u, v);
-        return 1;
+        return true;
     }
     int diff(int u, int v) { return get(u) - get(v); } // call only if find(u) == find(v)
     int find_nxt(int x) {
