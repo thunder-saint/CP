@@ -27,9 +27,10 @@ struct DSU {
         while(x != p[x]) x = p[x], ans += op[x];
         return ans;
     }
-    bool relate(int u, int v, int w) { 
-        int ru = find(u), rv = find(v), d = get(u) - get(v);
-        if (ru == rv) return (d - w) == 0; // chnage
+    bool relate(int u, int v, int w) {
+        int ru = find(u), rv = find(v);
+        int d = get(u) - get(v);
+        if (ru == rv) return d == w; // for mod k cycle (d - w + k) % k == 0;
         op[ru] += w - d;
         Union(u, v);
         return true;
