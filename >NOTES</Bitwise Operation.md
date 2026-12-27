@@ -57,6 +57,7 @@
 ---
 
 # **Tips:**
+- For any even-length subarray, XOR(l, r) == 0 always implies XOR(l, mid) == XOR(mid + 1, r).
 - (A | B) <= (A + B);
 - if A,B>0 then: (A & B) <= min(A,B)
 - if x is even, then: (x+1) = (x⊕1);
